@@ -19,6 +19,7 @@ from core.csp.consistency import (
     run_ac3,
     snapshot_domains,
 )
+from core.csp.heuristics import order_domain_values, select_unassigned_variable
 from core.csp.model import (
     BinaryConstraint,
     CSPProblem,
@@ -33,12 +34,27 @@ from core.csp.objective import (
     ObjectiveEvaluator,
     compute_emergency_priority,
 )
+from core.csp.solvers import (
+    CSPSearchConfig,
+    CSPSolverResult,
+    SolverComparisonRow,
+    assignment_to_allocations,
+    compare_csp_algorithms,
+    compute_success_rates,
+    default_comparison_configs,
+    solve_backjumping,
+    solve_backtracking,
+    solve_csp,
+    solve_local_search,
+)
 from core.csp.validator import IndependentConstraintValidator
 
 __all__ = [
     "BinaryConstraint",
     "CSPFormulationBuilder",
     "CSPProblem",
+    "CSPSearchConfig",
+    "CSPSolverResult",
     "CSPVariable",
     "ConsistencyPropagator",
     "ConsistencyResult",
@@ -49,17 +65,28 @@ __all__ = [
     "ObjectiveBreakdown",
     "ObjectiveEvaluator",
     "RouteTravelInfo",
+    "SolverComparisonRow",
     "TravelOracle",
     "UnaryConstraint",
     "VariableKind",
     "apply_domains",
+    "assignment_to_allocations",
+    "compare_csp_algorithms",
     "compute_emergency_priority",
+    "compute_success_rates",
+    "default_comparison_configs",
     "enforce_arc_consistency",
     "enforce_node_consistency",
     "hospital_var_id",
+    "order_domain_values",
     "revise",
     "run_ac3",
+    "select_unassigned_variable",
     "snapshot_domains",
+    "solve_backjumping",
+    "solve_backtracking",
+    "solve_csp",
+    "solve_local_search",
     "team_var_id",
     "vehicle_var_id",
 ]
