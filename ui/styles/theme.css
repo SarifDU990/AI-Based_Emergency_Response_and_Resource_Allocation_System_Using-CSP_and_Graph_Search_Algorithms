@@ -1,0 +1,10 @@
+/* Custom styling for Dhaka Emergency Response AI Dashboard */
+.stApp {
+    font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+.metric-banner {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+}

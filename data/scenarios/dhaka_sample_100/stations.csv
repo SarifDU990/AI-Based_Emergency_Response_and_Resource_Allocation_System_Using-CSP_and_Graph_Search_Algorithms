@@ -1,0 +1,7 @@
+station_id,name,station_type,node_id,zone,lat,lon,capacity
+STN_MOHAKHALI,Mohakhali Central Ambulance Depot (Synthetic),ambulance_depot,N_MOHAKHALI,Mohakhali,23.7781,90.3985,12
+STN_MOTIJHEEL,Motijheel South Dispatch Depot (Synthetic),ambulance_depot,N_MOTIJHEEL,Motijheel,23.733,90.4172,10
+STN_TEJGAON,Tejgaon Fire & Emergency Station (Synthetic),fire_station,N_TEJGAON,Tejgaon,23.7638,90.3992,8
+STN_MIRPUR10,Mirpur 10 Fire Station (Synthetic),fire_station,N_MIRPUR10,Mirpur,23.8069,90.3687,8
+STN_MIRPUR12,Mirpur 12 Heavy Rescue Hub (Synthetic),rescue_hub,N_MIRPUR12,Mirpur,23.828,90.364,12
+STN_JATRABARI,Jatrabari Rapid Rescue Hub (Synthetic),rescue_hub,N_JATRABARI,Jatrabari,23.7104,90.4349,12

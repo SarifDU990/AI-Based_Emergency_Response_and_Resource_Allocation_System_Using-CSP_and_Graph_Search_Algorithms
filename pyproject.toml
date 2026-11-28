@@ -1,0 +1,10 @@
+[project]
+name = "dhaka-emergency-response-ai"
+version = "0.1.0"
+description = "AI-Based Emergency Response and Resource Allocation System for Dhaka City using CSP and Graph Search"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

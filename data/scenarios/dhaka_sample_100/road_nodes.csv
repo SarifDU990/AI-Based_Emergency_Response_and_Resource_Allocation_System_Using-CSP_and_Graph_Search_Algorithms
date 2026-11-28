@@ -1,0 +1,29 @@
+node_id,name,zone,lat,lon,node_type
+N_UTTARA,Uttara Sector 7,Uttara,23.868,90.398,intersection
+N_AIRPORT,Hazrat Shahjalal Airport Gate,Airport,23.851,90.409,intersection
+N_KURMITOLA,Kurmitola Medical Junction,Cantonment,23.819,90.411,hospital
+N_MIRPUR12,Mirpur 12 Bus Stand,Mirpur,23.828,90.364,rescue_hub
+N_MIRPUR10,Mirpur 10 Circle,Mirpur,23.8069,90.3687,fire_station
+N_MIRPUR1,Mirpur 1 Sony Square,Mirpur,23.7956,90.3537,intersection
+N_BANANI,Banani Chairman Bari,Banani,23.7937,90.4066,intersection
+N_GULSHAN2,Gulshan 2 Circle,Gulshan,23.7949,90.4143,intersection
+N_GULSHAN1,Gulshan 1 Shooting Club,Gulshan,23.7808,90.4161,hospital
+N_BASHUNDHARA,Bashundhara Gate,Badda,23.8135,90.4242,hospital
+N_MOHAKHALI,Mohakhali Flyover,Mohakhali,23.7781,90.3985,ambulance_depot
+N_BADDA,Badda Link Road,Badda,23.7805,90.4265,intersection
+N_TEJGAON,Tejgaon Industrial Area,Tejgaon,23.7638,90.3992,fire_station
+N_FARMGATE,Farmgate Overbridge,Tejgaon,23.7561,90.3872,intersection
+N_MOHAMMADPUR,Mohammadpur Town Hall,Mohammadpur,23.7654,90.3627,intersection
+N_SHYAMOLI,Shyamoli Square,Mohammadpur,23.7745,90.3653,hospital
+N_DHANMONDI,Dhanmondi 27,Dhanmondi,23.7512,90.3745,intersection
+N_PANTHAPATH,Panthapath Square,Dhanmondi,23.7529,90.3818,hospital
+N_RAMPURA,Rampura Bridge,Rampura,23.7623,90.4209,intersection
+N_MOGHBAZAR,Moghbazar Mor,Ramna,23.7494,90.4032,intersection
+N_SHAHBAGH,Shahbagh Intersection,Shahbagh,23.7389,90.3958,hospital
+N_CHANKHARPUL,Chankharpul / DMCH Gate,Old Dhaka,23.7259,90.3976,hospital
+N_MOTIJHEEL,Motijheel Shapla Chattar,Motijheel,23.733,90.4172,ambulance_depot
+N_KHILGAON,Khilgaon Flyover,Khilgaon,23.749,90.4258,intersection
+N_MUGDA,Mugda Medical Junction,Mugda,23.7324,90.431,hospital
+N_JATRABARI,Jatrabari Intersection,Jatrabari,23.7104,90.4349,rescue_hub
+N_LALBAGH,Lalbagh Fort Gate,Old Dhaka,23.7189,90.3881,intersection
+N_SADARGHAT,Sadarghat Terminal,Old Dhaka,23.7086,90.4098,intersection

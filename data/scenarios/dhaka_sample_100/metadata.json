@@ -1,0 +1,13 @@
+{
+  "scenario_id": "dhaka_synthetic_100_seed42",
+  "seed": 42,
+  "data_source": "SYNTHETIC_MODEL",
+  "request_count": 100,
+  "vehicle_counts": {
+    "ambulance": 10,
+    "fire_brigade": 5,
+    "rescue_vehicle": 15
+  },
+  "deadline_minutes": 120.0,
+  "disclaimer": "Experimental synthetic dataset: counts (100/150/250 requests, 10/5/15 vehicles, 120-min deadline), road capacities, and hospital bed figures are configurable simulation assumptions, NOT real Dhaka emergency statistics."
+}

@@ -1,0 +1,9 @@
+hospital_id,name,node_id,zone,lat,lon,total_beds,available_beds,total_icu_beds,available_icu_beds,supported_capabilities,trauma_level,is_operational
+HOSP_DMCH,Dhaka Medical College Hospital (Synthetic Model),N_CHANKHARPUL,Old Dhaka,23.7259,90.3976,200,45,24,6,burn|general_emergency|icu|trauma,1,True
+HOSP_BSMMU,BSMMU Emergency Center (Synthetic Model),N_SHAHBAGH,Shahbagh,23.7389,90.3958,150,35,20,5,cardiac|general_emergency|icu|pediatric,1,True
+HOSP_KURMITOLA,Kurmitola General Hospital (Synthetic Model),N_KURMITOLA,Cantonment,23.819,90.411,140,40,16,5,general_emergency|icu|trauma,2,True
+HOSP_PANTHAPATH,Panthapath Trauma & Care Hospital (Synthetic Model),N_PANTHAPATH,Dhanmondi,23.7529,90.3818,110,28,18,4,cardiac|general_emergency|icu|trauma,1,True
+HOSP_GULSHAN,Gulshan Specialty Medical (Synthetic Model),N_GULSHAN1,Gulshan,23.7808,90.4161,100,25,15,4,cardiac|general_emergency|icu,2,True
+HOSP_BASHUNDHARA,Bashundhara Regional Medical (Synthetic Model),N_BASHUNDHARA,Badda,23.8135,90.4242,120,32,18,5,burn|general_emergency|icu|trauma,1,True
+HOSP_SHYAMOLI,Shyamoli Emergency & Neuro Hospital (Synthetic Model),N_SHYAMOLI,Mohammadpur,23.7745,90.3653,110,30,12,3,general_emergency|pediatric|trauma,2,True
+HOSP_MUGDA,Mugda General Hospital (Synthetic Model),N_MUGDA,Mugda,23.7324,90.431,130,38,12,4,general_emergency|icu|trauma,2,True

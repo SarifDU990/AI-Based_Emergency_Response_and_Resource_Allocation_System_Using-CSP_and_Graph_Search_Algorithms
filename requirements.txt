@@ -1,0 +1,17 @@
+# Core Runtime & Data
+numpy>=1.26.0
+pandas>=2.2.0
+networkx>=3.2.0
+python-dotenv>=1.0.0
+
+# Visualization & Interactive Dashboard
+streamlit>=1.35.0
+plotly>=5.22.0
+folium>=0.16.0
+streamlit-folium>=0.20.0
+
+# Optional Real-Map OSM Extraction (Cached Offline After Download)
+osmnx>=1.9.0
+
+# Testing & Quality
+pytest>=8.2.0
