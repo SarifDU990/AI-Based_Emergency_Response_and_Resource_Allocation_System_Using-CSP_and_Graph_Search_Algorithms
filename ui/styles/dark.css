@@ -1,0 +1,43 @@
+/* Navy & Slate Dark Command Center Theme */
+:root {
+    --cc-bg: #0b1120;
+    --cc-surface: #111b2e;
+    --cc-surface-alt: #17233a;
+    --cc-border: rgba(148, 163, 184, 0.20);
+    --cc-text-primary: #f1f5f9;
+    --cc-text-muted: #94a3b8;
+    --cc-accent: #3b82f6;
+    --cc-disclaimer-bg: rgba(37, 99, 235, 0.12);
+    --cc-shadow: 0 3px 12px rgba(2, 6, 23, 0.35);
+    --cc-shadow-hover: 0 6px 18px rgba(2, 6, 23, 0.48);
+}
+
+.stApp {
+    background-color: var(--cc-bg);
+    color: var(--cc-text-primary);
+}
+
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp label, .stApp p {
+    color: var(--cc-text-primary);
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #090e1a;
+    border-right: 1px solid var(--cc-border);
+}
+
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #e2e8f0;
+}
+
+.stButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}

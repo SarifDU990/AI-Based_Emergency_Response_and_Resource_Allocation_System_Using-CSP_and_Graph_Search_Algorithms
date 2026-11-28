@@ -41,6 +41,7 @@ class EmergencyStatus(str, Enum):
     EN_ROUTE = "en_route"
     ON_SCENE = "on_scene"
     COMPLETED = "completed"
+    CANCELLED = "cancelled"
     FAILED = "failed"
     UNASSIGNABLE = "unassignable"
 
@@ -130,6 +131,20 @@ class EventType(str, Enum):
     ROAD_BLOCKED = "road_blocked"
     ROAD_REOPENED = "road_reopened"
     VEHICLE_FAILED = "vehicle_failed"
+    VEHICLE_BREAKDOWN = "vehicle_breakdown"
     VEHICLE_RECOVERED = "vehicle_recovered"
+    VEHICLE_AVAILABLE = "vehicle_available"
+    TEAM_UNAVAILABLE = "team_unavailable"
+    HOSPITAL_CAPACITY_CHANGED = "hospital_capacity_changed"
+    EMERGENCY_CANCELLED = "emergency_cancelled"
     ASSIGNMENT_COMPLETED = "assignment_completed"
+    EMERGENCY_COMPLETED = "emergency_completed"
     REALLOCATION_TRIGGERED = "reallocation_triggered"
+
+
+class SimulationStatus(str, Enum):
+    IDLE = "idle"
+    RUNNING = "running"
+    PAUSED = "paused"
+    COMPLETED = "completed"
+    STOPPED = "stopped"

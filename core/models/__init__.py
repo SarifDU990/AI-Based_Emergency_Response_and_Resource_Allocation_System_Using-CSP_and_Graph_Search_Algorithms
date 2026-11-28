@@ -12,6 +12,7 @@ from core.models.enums import (
     RoadClass,
     RoadStatus,
     SeverityLevel,
+    SimulationStatus,
     SolverStatus,
     StationType,
     TeamSpecialization,
@@ -20,7 +21,12 @@ from core.models.enums import (
 from core.models.evaluation import ExperimentResult, RouteResult
 from core.models.graph_models import RoadEdge, RoadNode
 from core.models.resources import EmergencyStation, Hospital, RescueTeam, Vehicle
-from core.models.simulation import ScenarioMetadata, SimulationEvent, SimulationSnapshot
+from core.models.simulation import (
+    EventLogEntry,
+    ScenarioMetadata,
+    SimulationEvent,
+    SimulationSnapshot,
+)
 
 __all__ = [
     "AllocationPlan",
@@ -29,6 +35,7 @@ __all__ = [
     "EmergencyStation",
     "EmergencyStatus",
     "EmergencyType",
+    "EventLogEntry",
     "EventType",
     "ExperimentResult",
     "Hospital",
@@ -45,6 +52,7 @@ __all__ = [
     "SeverityLevel",
     "SimulationEvent",
     "SimulationSnapshot",
+    "SimulationStatus",
     "SolverStatus",
     "StationType",
     "TeamSpecialization",

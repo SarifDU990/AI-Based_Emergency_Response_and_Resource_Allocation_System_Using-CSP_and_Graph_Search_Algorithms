@@ -1,4 +1,4 @@
-"""Simulation event, snapshot, and scenario provenance metadata models."""
+"""Simulation event, audit log entry, snapshot, and scenario metadata models."""
 
 from dataclasses import dataclass, field
 
@@ -27,7 +27,7 @@ class ScenarioMetadata:
 
 @dataclass(frozen=True)
 class SimulationEvent:
-    """Immutable discrete event logged during dynamic simulation."""
+    """Immutable scheduled discrete event in simulation time."""
 
     event_id: str
     time_min: float
@@ -42,6 +42,22 @@ class SimulationEvent:
 
 
 @dataclass(frozen=True)
+class EventLogEntry:
+    """Full audit trail record for a processed simulation event."""
+
+    event_id: str
+    time_min: float
+    wall_clock_sec: float
+    event_type: EventType
+    description: str
+    previous_state: dict[str, object]
+    new_state: dict[str, object]
+    affected_resources: tuple[str, ...]
+    allocation_changes: tuple[str, ...]
+    reallocation_reason: str | None = None
+
+
+@dataclass(frozen=True)
 class SimulationSnapshot:
     """Point-in-time summary metrics captured during simulation playback."""
 
@@ -49,6 +65,7 @@ class SimulationSnapshot:
     pending_count: int
     active_count: int
     completed_count: int
+    cancelled_count: int
     unassignable_count: int
     available_vehicles: int
     failed_vehicles: int

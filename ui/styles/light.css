@@ -1,0 +1,47 @@
+/* Crisp Slate & Navy Light Command Center Theme */
+:root {
+    --cc-bg: #f1f5f9;
+    --cc-surface: #ffffff;
+    --cc-surface-alt: #f8fafc;
+    --cc-border: rgba(15, 23, 42, 0.13);
+    --cc-text-primary: #0f172a;
+    --cc-text-muted: #475569;
+    --cc-accent: #2563eb;
+    --cc-disclaimer-bg: rgba(37, 99, 235, 0.08);
+    --cc-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --cc-shadow-hover: 0 5px 14px rgba(15, 23, 42, 0.10);
+}
+
+.stApp {
+    background-color: var(--cc-bg);
+    color: var(--cc-text-primary);
+}
+
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp label, .stApp p {
+    color: var(--cc-text-primary);
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #0f172a;
+    border-right: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #f1f5f9;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="select"] span,
+section[data-testid="stSidebar"] input {
+    color: #0f172a !important;
+}
+
+.stButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}

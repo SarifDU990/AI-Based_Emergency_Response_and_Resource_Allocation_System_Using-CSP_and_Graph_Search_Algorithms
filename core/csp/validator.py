@@ -159,19 +159,31 @@ class IndependentConstraintValidator:
                 (dispatch_start, end_time, emg.emergency_id)
             )
 
-        # 7. No simultaneous use of the same vehicle or team
+        # 7. No simultaneous use of the same vehicle or team across distinct emergencies
         for res_label, usage_map in (
             ("Vehicle", used_vehicles_simultaneous),
             ("RescueTeam", used_teams_simultaneous),
         ):
             for res_id, intervals in usage_map.items():
-                if not allow_multi_trip and len(intervals) > 1:
-                    eids = [x[2] for x in intervals]
+                # Collapse slots belonging to the same emergency (multi-resource pairing)
+                by_emergency: dict[str, tuple[float, float]] = {}
+                for s_t, e_t, eid in intervals:
+                    if eid not in by_emergency:
+                        by_emergency[eid] = (s_t, e_t)
+                    else:
+                        prev_s, prev_e = by_emergency[eid]
+                        by_emergency[eid] = (min(prev_s, s_t), max(prev_e, e_t))
+
+                distinct_emg_intervals = [
+                    (s_t, e_t, eid) for eid, (s_t, e_t) in by_emergency.items()
+                ]
+                if not allow_multi_trip and len(distinct_emg_intervals) > 1:
+                    eids = [x[2] for x in distinct_emg_intervals]
                     violations.append(
                         f"{res_label} {res_id} assigned multiple times in single-wave mode: {eids}."
                     )
-                elif allow_multi_trip and len(intervals) > 1:
-                    sorted_iv = sorted(intervals, key=lambda x: (x[0], x[1]))
+                elif allow_multi_trip and len(distinct_emg_intervals) > 1:
+                    sorted_iv = sorted(distinct_emg_intervals, key=lambda x: (x[0], x[1]))
                     for i in range(len(sorted_iv) - 1):
                         s1, e1, eid1 = sorted_iv[i]
                         s2, e2, eid2 = sorted_iv[i + 1]
