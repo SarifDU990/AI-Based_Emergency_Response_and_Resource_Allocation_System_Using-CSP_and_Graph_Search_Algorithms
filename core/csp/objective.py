@@ -86,6 +86,7 @@ class ObjectiveEvaluator:
         slack_penalties: list[float] = []
 
         hospital_added_beds: dict[str, int] = {hid: 0 for hid in hospitals}
+        counted_bed_emergencies: set[str] = set()
 
         for rec in results:
             emg = emergencies[rec.emergency_id]
@@ -108,8 +109,13 @@ class ObjectiveEvaluator:
             slack_used_ratio = min(1.0, rec.arrival_time_min / max(1.0, emg.deadline_min))
             slack_penalties.append(max(0.0, (slack_used_ratio - 0.5) * 2.0))
 
-            if rec.hospital_id and rec.hospital_id in hospital_added_beds:
+            if (
+                rec.hospital_id
+                and rec.hospital_id in hospital_added_beds
+                and rec.emergency_id not in counted_bed_emergencies
+            ):
                 hospital_added_beds[rec.hospital_id] += max(1, emg.affected_people)
+                counted_bed_emergencies.add(rec.emergency_id)
 
         # Utilization imbalance across operational hospitals (standard deviation of occupancy)
         op_hospitals = [h for h in hospitals.values() if h.is_operational]

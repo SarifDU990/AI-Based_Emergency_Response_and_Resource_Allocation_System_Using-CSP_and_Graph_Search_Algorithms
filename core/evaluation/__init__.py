@@ -1,4 +1,4 @@
-"""Performance evaluation, reproducible benchmarking, and report export engine."""
+"""Performance evaluation, reproducible experimental matrix, metrics, charts, and exports."""
 
 from core.evaluation.benchmark import (
     CSPComparisonSummary,
@@ -10,6 +10,16 @@ from core.evaluation.benchmark import (
     run_experiment_lab,
     run_graph_comparison_benchmark,
 )
+from core.evaluation.metrics import (
+    AggregatedStats,
+    CSPRawRecord,
+    EnvironmentMetadata,
+    GraphRawRecord,
+    SystemRawRecord,
+    capture_environment_metadata,
+    compute_stats,
+    compute_system_metrics,
+)
 from core.evaluation.reports import (
     build_experiment_pdf_bytes,
     export_allocations_csv,
@@ -18,14 +28,51 @@ from core.evaluation.reports import (
     export_experiment_json,
     generate_pdf_report_bytes,
 )
+from core.evaluation.runner import (
+    SEVERITY_PRESETS,
+    CSPAggregateRow,
+    EvaluationMatrixConfig,
+    ExperimentMatrixReport,
+    GraphAggregateRow,
+    ReproducibleExperimentRunner,
+    save_experiment_matrix_artifacts,
+)
+from core.evaluation.visualizations import (
+    build_comparison_tables,
+    build_csp_comparison_bar,
+    build_graph_comparison_bar,
+    build_performance_summary_markdown,
+    build_scaling_line_chart,
+    build_scenario_comparison_chart,
+)
 
 __all__ = [
+    "AggregatedStats",
+    "CSPAggregateRow",
     "CSPComparisonSummary",
+    "CSPRawRecord",
+    "EnvironmentMetadata",
+    "EvaluationMatrixConfig",
     "ExperimentLabConfig",
+    "ExperimentMatrixReport",
     "ExperimentSuiteReport",
+    "GraphAggregateRow",
     "GraphComparisonSummary",
+    "GraphRawRecord",
+    "ReproducibleExperimentRunner",
+    "SEVERITY_PRESETS",
+    "SystemRawRecord",
     "apply_experimental_conditions",
+    "build_comparison_tables",
+    "build_csp_comparison_bar",
     "build_experiment_pdf_bytes",
+    "build_graph_comparison_bar",
+    "build_performance_summary_markdown",
+    "build_scaling_line_chart",
+    "build_scenario_comparison_chart",
+    "capture_environment_metadata",
+    "compute_stats",
+    "compute_system_metrics",
     "export_allocations_csv",
     "export_event_log_csv",
     "export_experiment_csv",
@@ -34,4 +81,5 @@ __all__ = [
     "run_csp_comparison_benchmark",
     "run_experiment_lab",
     "run_graph_comparison_benchmark",
+    "save_experiment_matrix_artifacts",
 ]

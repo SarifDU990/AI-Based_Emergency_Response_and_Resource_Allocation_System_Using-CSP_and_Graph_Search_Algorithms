@@ -278,20 +278,39 @@ def _finalize_result(
 
     allocations: list[AllocationResult] = []
     if status == SolverStatus.FEASIBLE and len(assignment) == len(problem.variables):
-        allocations = assignment_to_allocations(
-            problem, assignment, travel_oracle, current_time_min=current_time_min
-        )
-        validation = IndependentConstraintValidator().validate_plan(
-            results=allocations,
-            emergencies=list(problem.emergencies.values()),
-            vehicles=list(problem.vehicles.values()),
-            rescue_teams=list(problem.rescue_teams.values()),
-            hospitals=list(problem.hospitals.values()),
-            travel_oracle=travel_oracle,
-            current_time_min=current_time_min,
-            require_complete_coverage=True,
-            allow_multi_trip=False,
-        )
+        if problem.emergencies:
+            allocations = assignment_to_allocations(
+                problem, assignment, travel_oracle, current_time_min=current_time_min
+            )
+            validation = IndependentConstraintValidator().validate_plan(
+                results=allocations,
+                emergencies=list(problem.emergencies.values()),
+                vehicles=list(problem.vehicles.values()),
+                rescue_teams=list(problem.rescue_teams.values()),
+                hospitals=list(problem.hospitals.values()),
+                travel_oracle=travel_oracle,
+                current_time_min=current_time_min,
+                require_complete_coverage=True,
+                allow_multi_trip=False,
+            )
+        else:
+            # Independent raw-constraint verification for abstract CSP instances
+            raw_violations: list[str] = []
+            for uc in problem.unary_constraints:
+                if not uc.predicate(assignment[uc.var_id]):
+                    raw_violations.append(f"Unary {uc.constraint_id} failed on {uc.var_id}.")
+            for bc in problem.binary_constraints:
+                if not bc.predicate(assignment[bc.var_a], assignment[bc.var_b]):
+                    raw_violations.append(f"Binary {bc.constraint_id} failed on ({bc.var_a}, {bc.var_b}).")
+            for gc in problem.global_constraints:
+                ok, reason = gc.evaluator(assignment)
+                if not ok:
+                    raw_violations.append(f"Global {gc.constraint_id} failed: {reason}")
+            validation = ValidationReport(
+                is_valid=len(raw_violations) == 0,
+                violations=tuple(raw_violations),
+                checked_assignments=len(assignment),
+            )
         if not validation.is_valid:
             status = SolverStatus.INFEASIBLE
             allocations = []

@@ -1,0 +1,71 @@
+{
+  "experiment_config": {
+    "request_counts": [
+      100,
+      150,
+      250
+    ],
+    "ambulance_count": 10,
+    "fire_brigade_count": 5,
+    "rescue_vehicle_count": 15,
+    "road_blockage_pcts": [
+      0.0,
+      10.0,
+      20.0,
+      30.0
+    ],
+    "resource_availability_pcts": [
+      100.0
+    ],
+    "severity_presets": [
+      "mixed"
+    ],
+    "deadline_minutes": 120.0,
+    "horizon_minutes": 120.0,
+    "base_seed": 42,
+    "stochastic_trials": 3,
+    "deterministic_trials": 1,
+    "csp_wave_size": 6,
+    "csp_max_steps": 10000,
+    "csp_timeout_seconds": 5.0,
+    "local_search_max_steps": 1000,
+    "graph_queries_per_scenario": 6,
+    "route_metric": "time",
+    "persist_scenarios": true,
+    "output_dir": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage"
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform_system": "Windows",
+    "platform_release": "10",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "cpu_count": 4,
+    "library_versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.1.1",
+      "networkx": "3.6.1",
+      "streamlit": "1.67.0",
+      "plotly": "7.2.0",
+      "folium": "1.0.0",
+      "streamlit-folium": "0.28.1",
+      "osmnx": "2.1.2",
+      "pytest": "9.2.0"
+    }
+  },
+  "scenario_files": {
+    "exp_n100_blk0_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n100_blk0_avail100_mixed_seed42.json",
+    "exp_n100_blk10_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n100_blk10_avail100_mixed_seed42.json",
+    "exp_n100_blk20_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n100_blk20_avail100_mixed_seed42.json",
+    "exp_n100_blk30_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n100_blk30_avail100_mixed_seed42.json",
+    "exp_n150_blk0_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n150_blk0_avail100_mixed_seed42.json",
+    "exp_n150_blk10_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n150_blk10_avail100_mixed_seed42.json",
+    "exp_n150_blk20_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n150_blk20_avail100_mixed_seed42.json",
+    "exp_n150_blk30_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n150_blk30_avail100_mixed_seed42.json",
+    "exp_n250_blk0_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n250_blk0_avail100_mixed_seed42.json",
+    "exp_n250_blk10_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n250_blk10_avail100_mixed_seed42.json",
+    "exp_n250_blk20_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n250_blk20_avail100_mixed_seed42.json",
+    "exp_n250_blk30_avail100_mixed_seed42": "D:\\Study Materials DU\\4th Year 1st Semester - CSEDU\\CSE - 4101 & 4111 (AI)\\Lab\\Task_2\\emergency-response-system\\docs\\experiment_results\\matrix_scaling_blockage\\scenarios\\exp_n250_blk30_avail100_mixed_seed42.json"
+  },
+  "total_wall_time_ms": 30682.447
+}

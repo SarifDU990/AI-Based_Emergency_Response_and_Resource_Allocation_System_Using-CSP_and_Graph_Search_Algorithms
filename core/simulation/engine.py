@@ -523,11 +523,14 @@ class SimulationEngine:
                 raise SimulationError(f"Unknown emergency_id in cancellation: {eid!r}")
             emg = self._emergencies[eid]
             affected_resources.append(eid)
-            if eid in self._active_allocations:
-                allocation_changes.append(self._release_active_emergency(eid, mark_pending=False))
-                should_reallocate = True
-                reallocation_reason = f"Emergency {eid} cancelled; freed resources"
-            emg.status = EmergencyStatus.CANCELLED
+            if emg.status == EmergencyStatus.COMPLETED:
+                allocation_changes.append(f"Ignored cancellation for already-completed {eid}")
+            else:
+                if eid in self._active_allocations:
+                    allocation_changes.append(self._release_active_emergency(eid, mark_pending=False))
+                    should_reallocate = True
+                    reallocation_reason = f"Emergency {eid} cancelled; freed resources"
+                emg.status = EmergencyStatus.CANCELLED
 
         elif etype in (EventType.ASSIGNMENT_COMPLETED, EventType.EMERGENCY_COMPLETED):
             eid = str(payload["emergency_id"])

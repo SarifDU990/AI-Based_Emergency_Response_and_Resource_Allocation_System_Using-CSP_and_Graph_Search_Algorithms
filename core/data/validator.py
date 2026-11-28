@@ -61,7 +61,11 @@ def validate_dataset(
                     f"RoadNode {node.node_id!r} ({node.lat}, {node.lon}) is outside Dhaka bounds."
                 )
 
+    seen_edge_pairs: set[tuple[str, str]] = set()
     for edge in dataset.edges:
+        if (edge.u, edge.v) in seen_edge_pairs:
+            errors.append(f"Duplicate directed edge ({edge.u!r} -> {edge.v!r}) detected.")
+        seen_edge_pairs.add((edge.u, edge.v))
         if edge.u not in node_ids:
             errors.append(f"RoadEdge {edge.edge_id!r} references missing source node {edge.u!r}.")
         if edge.v not in node_ids:
