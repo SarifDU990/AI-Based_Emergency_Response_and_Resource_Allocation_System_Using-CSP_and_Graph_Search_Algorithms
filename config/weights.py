@@ -29,22 +29,37 @@ class PriorityWeights:
 
 @dataclass(frozen=True)
 class SoftObjectiveWeights:
-    """Weights for the multi-objective soft-constraint cost function J(A)."""
+    """Weights for the normalized multi-objective soft-constraint cost function J(A)."""
 
-    response_time_weight: float = 1.0
-    operational_cost_weight: float = 0.35
-    hospital_load_balance_weight: float = 0.50
-    deadline_slack_penalty_weight: float = 0.40
+    response_time_weight: float = 0.30
+    operational_cost_weight: float = 0.20
+    travel_distance_weight: float = 0.15
+    critical_priority_weight: float = 0.20
+    hospital_load_balance_weight: float = 0.15
+    deadline_slack_penalty_weight: float = 0.0
 
     def __post_init__(self) -> None:
         weights = (
             self.response_time_weight,
             self.operational_cost_weight,
+            self.travel_distance_weight,
+            self.critical_priority_weight,
             self.hospital_load_balance_weight,
             self.deadline_slack_penalty_weight,
         )
         if any(w < 0.0 for w in weights):
             raise ConfigurationError("Soft objective weights must be non-negative.")
+
+    @property
+    def total_weight(self) -> float:
+        return (
+            self.response_time_weight
+            + self.operational_cost_weight
+            + self.travel_distance_weight
+            + self.critical_priority_weight
+            + self.hospital_load_balance_weight
+            + self.deadline_slack_penalty_weight
+        )
 
 
 @dataclass(frozen=True)

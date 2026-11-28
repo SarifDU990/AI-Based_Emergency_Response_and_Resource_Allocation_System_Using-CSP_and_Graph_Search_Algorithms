@@ -245,6 +245,12 @@ def _emergency_from_dict(row: dict[str, object], ctx: str) -> EmergencyRequest:
             ctx,
         ),
         min_team_size=_parse_int(row.get("min_team_size", 2), "min_team_size", ctx),
+        required_vehicle_count=_parse_int(
+            row.get("required_vehicle_count", 1), "required_vehicle_count", ctx
+        ),
+        required_team_count=_parse_int(
+            row.get("required_team_count", 1), "required_team_count", ctx
+        ),
         requires_hospital=requires_hosp,
         requires_icu=_parse_bool(row.get("requires_icu", False), "requires_icu", ctx),
         required_hospital_capability=hosp_cap,
@@ -365,6 +371,8 @@ def _emergency_to_dict(e: EmergencyRequest) -> dict[str, object]:
         "required_vehicle_types": [vt.value for vt in e.required_vehicle_types],
         "required_team_skill": e.required_team_skill.value,
         "min_team_size": e.min_team_size,
+        "required_vehicle_count": e.required_vehicle_count,
+        "required_team_count": e.required_team_count,
         "requires_hospital": e.requires_hospital,
         "requires_icu": e.requires_icu,
         "required_hospital_capability": (

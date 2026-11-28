@@ -111,6 +111,12 @@ class RoadClass(str, Enum):
     LOCAL = "local"
 
 
+class RoadStatus(str, Enum):
+    OPEN = "open"
+    CONGESTED = "congested"
+    BLOCKED = "blocked"
+
+
 class SolverStatus(str, Enum):
     OPTIMAL = "optimal"
     FEASIBLE = "feasible"

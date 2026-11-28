@@ -43,6 +43,8 @@ class EmergencyRequest:
     # Operational and CSP compatibility metadata
     required_vehicle_types: tuple[VehicleType, ...] = (VehicleType.AMBULANCE,)
     required_team_skill: TeamSpecialization = TeamSpecialization.PARAMEDIC
+    required_vehicle_count: int = 1
+    required_team_count: int = 1
     min_team_size: int = 2
     requires_hospital: bool = True
     requires_icu: bool = False
@@ -59,6 +61,8 @@ class EmergencyRequest:
         require_non_negative(self.affected_people, "affected_people")
         require_positive(self.deadline_min, "deadline_min")
         require_non_negative(self.created_at_min, "created_at_min")
+        require_positive(self.required_vehicle_count, "required_vehicle_count")
+        require_positive(self.required_team_count, "required_team_count")
         require_positive(self.min_team_size, "min_team_size")
         require_non_negative(self.service_duration_min, "service_duration_min")
 
