@@ -347,5 +347,5 @@ This document provides structured, textbook-accurate academic specifications for
 - **Time Complexity**: $O((|V| + |E|)\log |V|)$ worst case; dramatically sub-linear in practice when heuristic is tight.
 - **Space Complexity**: $O(|V|)$ (`g_best`, `parent`, priority heap).
 - **Advantages**: Provably optimal and optimally efficient (no admissible search expands fewer nodes up to ties).
-- **Disadvantages**: On tiny graphs (26 nodes), calling `haversine_km()` per edge in pure Python adds `~0.5 ms` overhead compared to plain UCS (`0.70 ms` vs `0.23 ms`), though node-expansion savings dominate on larger urban extracts.
+- **Disadvantages**: On tiny graphs (28 nodes, 83 directed edges), calling `haversine_km()` per edge in pure Python adds `~0.5 ms` overhead compared to plain UCS (`0.70 ms` vs `0.23 ms`), though node-expansion savings dominate on larger urban extracts.
 - **Role in This Project**: Default routing engine (`algorithm="astar"`) used by `GraphTravelOracle`, `HospitalAllocationEngine`, `ResourceAllocationEngine`, and `SimulationEngine`.

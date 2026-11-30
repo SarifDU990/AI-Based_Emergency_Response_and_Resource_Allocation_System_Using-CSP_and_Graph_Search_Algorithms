@@ -7,7 +7,7 @@
 An academic AI laboratory system modeling multi-agency emergency dispatch, ambulance/fire/rescue routing, and hospital bed allocation across a directed Dhaka City road network using **from-scratch Constraint Satisfaction Problem (CSP) solvers** and **from-scratch Graph Search algorithms**, coupled with an event-driven dynamic simulation engine, reproducible evaluation benchmark suite, and a 10-page Streamlit Emergency Operations Command Center.
 
 > [!IMPORTANT]
-> **Academic Synthetic Data Disclaimer**: Unless explicitly configured with an offline-cached OpenStreetMap extract via `osmnx_loader.py`, the road topology (26 reference intersections and 72 directed edges), vehicle fleets (`10` Ambulances, `5` Fire Brigades, `15` Rescue Vehicles by default), emergency request presets (`100`, `150`, `250` requests), and hospital capacities are **synthetic simulation assumptions** built for reproducible AI benchmarking — not live Dhaka emergency statistics. All counts, weights, congestion factors, and deadlines are externally configurable in [config/settings.py](config/settings.py) and [config/weights.py](config/weights.py).
+> **Academic Synthetic Data Disclaimer**: Unless explicitly configured with an offline-cached OpenStreetMap extract via `osmnx_loader.py`, the road topology (`28` reference intersections/nodes and `83` directed edges, `data_source = "SYNTHETIC_MODEL"`), `6` emergency stations, `8` hospitals, vehicle fleets (`10` Ambulances, `5` Fire Brigades, `15` Rescue Vehicles by default), emergency request presets (`100`, `150`, `250` requests), and hospital capacities are **synthetic simulation assumptions** built for reproducible AI benchmarking — not live Dhaka emergency statistics. All counts, weights, congestion factors, and deadlines are externally configurable in [config/settings.py](config/settings.py) and [config/weights.py](config/weights.py).
 
 ---
 
@@ -185,9 +185,9 @@ To capture screenshots for report submission, run `.\.venv\Scripts\python.exe -m
 ## 10. Limitations & Future Improvements
 
 ### Key Limitations
-- Synthetic Dhaka road network (`26` nodes, `72` edges) simplifies true micro-scale lane geometry and time-of-day traffic waveforms unless OSMnx caching is explicitly enabled.
+- Synthetic Dhaka road network (`28` nodes, `83` directed edges, `6` emergency stations, `8` hospitals; `data_source = "SYNTHETIC_MODEL"`) simplifies true micro-scale lane geometry and time-of-day traffic waveforms unless OSMnx caching is explicitly enabled.
 - Constructive CSP solvers terminate at the first hard-constraint-valid solution (`guarantees_optimality = False`) rather than running Branch-and-Bound over the entire wave search tree.
-- Single-threaded Python `heapq` / pure-Python Haversine incurs per-call function overhead relative to C-backed solvers, making A*'s fewer expanded nodes slower in wall-clock ms on tiny 26-node graphs while paying off on larger networks.
+- Single-threaded Python `heapq` / pure-Python Haversine incurs per-call function overhead relative to C-backed solvers, making A*'s fewer expanded nodes slower in wall-clock ms on tiny 28-node graphs while paying off on larger networks.
 
 ### Future Improvements
 - Integrate Branch-and-Bound / anytime Large Neighborhood Search (LNS) over the normalized $J(A)$ soft objective.

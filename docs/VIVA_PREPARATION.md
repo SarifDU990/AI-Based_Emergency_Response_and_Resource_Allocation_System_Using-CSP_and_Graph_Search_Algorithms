@@ -143,7 +143,7 @@ Organized cleanly across **all 18 required AI & systems engineering topics** (3 
 38. **Q38: Is your Haversine heuristic also consistent (monotone)? Why?**
     - **A**: Yes. By the spherical triangle inequality, $d_{\text{Hav}}(u, g) \le d_{\text{Hav}}(u, v) + d_{\text{Hav}}(v, g) \le d_{\text{road}}(u, v) + d_{\text{Hav}}(v, g)$. Dividing by $v_{\max}/60$ yields $h(u) \le c_{\text{min-time}}(u, v) + h(v) \le c(u, v) + h(v)$, guaranteeing optimality on first goal expansion without re-opening closed nodes.
 39. **Q39: Why did A* take slightly longer wall-clock ms than UCS (`0.70 ms` vs `0.23 ms`) even though it expanded 38.6% fewer nodes in Matrix B?**
-    - **A**: On a small 26-node network, `heapq` pops take nanoseconds, whereas calling pure-Python trigonometric `haversine_km()` (`sin`, `cos`, `atan2`, `sqrt`) per edge adds fixed microsecond overhead. On `2,000+`-node road networks, exponential expansion savings overwhelm per-node math.
+    - **A**: On a small 28-node, 83-directed-edge network (`6` emergency stations, `8` hospitals; `SYNTHETIC_MODEL`), `heapq` pops take nanoseconds, whereas calling pure-Python trigonometric `haversine_km()` (`sin`, `cos`, `atan2`, `sqrt`) per edge adds fixed microsecond overhead. On `2,000+`-node road networks, exponential expansion savings overwhelm per-node math.
 
 ---
 

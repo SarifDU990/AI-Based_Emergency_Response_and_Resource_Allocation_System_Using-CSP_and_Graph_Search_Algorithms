@@ -164,3 +164,10 @@ def test_command_center_map_markers_and_routes() -> None:
     assert "VEH_AMB_001" in html
     assert "HOSP_DMCH" in html
     assert "BLOCKED:" in html
+
+    from ui.components.maps import _path_polyline_coords
+
+    open_route = astar(graph, "N_MOHAKHALI", "N_SHAHBAGH", metric="time")
+    assert open_route.found
+    road_pts = _path_polyline_coords(graph, open_route.path)
+    assert len(road_pts) > len(open_route.path) * 5

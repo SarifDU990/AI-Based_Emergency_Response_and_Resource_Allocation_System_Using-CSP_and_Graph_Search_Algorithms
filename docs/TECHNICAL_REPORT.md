@@ -34,19 +34,19 @@ The system must compute and maintain over a continuous horizon $[0, T_{\max}]$ a
 - **Addressing Dhaka Urban Complexity**: Dhaka features severe arterial congestion, asymmetric one-way corridors, specialized hospitals concentrated around central hubs (e.g., Shahbagh/DMCH/BSMMU, Banani/Kurmitola), and cascading disruptions during floods or accidents.
 - **Pedagogical & Engineering Rigor**: Using `networkx.shortest_path` or an external CP-SAT black box would obscure algorithmic mechanics. Implementing search queues, domain-pruning cascades, conflict sets, heuristic tie-breakers, and heuristic admissibility proofs directly exposes the strengths and failure modes of each classical AI paradigm.
 - **Separation of Feasibility and Preference**: Combining hard domain filtering/CSP backtracking with soft cost optimization ensures life-critical rules (such as ICU availability or Hazmat/fire equipment) are never violated for marginal cost savings.
-- **Honest Scientific Evaluation**: Synthetic datasets and configurable assumptions (`100`/`150`/`250` requests, `10`/`5`/`15` fleet, `120 min` horizon) are isolated from core solvers via [config/settings.py](config/settings.py) and explicitly labeled across reports and UI panels.
+- **Honest Scientific Evaluation**: Synthetic datasets and configurable assumptions (`100`/`150`/`250` requests, `10`/`5`/`15` fleet, `120 min` horizon) are isolated from core solvers via [config/settings.py](../config/settings.py) and explicitly labeled across reports and UI panels.
 
 ---
 
 ## 4. Objectives
 
-1. Construct an immutable-friendly, schema-validated Dhaka road network representation in NetworkX strictly as a storage layer ([core/graph/dhaka_graph.py](core/graph/dhaka_graph.py)).
-2. Implement BFS, UCS, Dijkstra's Algorithm, and A* Search manually with configurable route metrics (`time`, `distance`, `cost`) and admissible Haversine heuristics ([core/graph/search.py](core/graph/search.py)).
-3. Formulate single-slot and multi-slot emergency resource allocation mathematically as a mixed Unary/Binary/Global CSP paired with a normalized 6-term objective $J(A)$ ([core/csp/model.py](core/csp/model.py), [core/csp/objective.py](core/csp/objective.py)).
-4. Implement Node Consistency, Arc Consistency, and AC-3 propagation without collapsing $n$-ary global constraints into binary approximations ([core/csp/consistency.py](core/csp/consistency.py)).
-5. Implement and compare 6 CSP search strategies and 3 heuristics (MRV, Degree, LCV) plus an `IndependentConstraintValidator` ([core/csp/solvers.py](core/csp/solvers.py), [core/csp/heuristics.py](core/csp/heuristics.py), [core/csp/validator.py](core/csp/validator.py)).
-6. Build an integrated priority + hospital + allocation engine ([core/allocation/](core/allocation/)) and a 9-event dynamic simulation engine ([core/simulation/engine.py](core/simulation/engine.py)).
-7. Build a reproducible evaluation runner ([core/evaluation/](core/evaluation/)) and a 10-page interactive Streamlit Command Center ([app.py](app.py), [ui/](ui/)).
+1. Construct an immutable-friendly, schema-validated Dhaka road network representation in NetworkX strictly as a storage layer ([core/graph/dhaka_graph.py](../core/graph/dhaka_graph.py)).
+2. Implement BFS, UCS, Dijkstra's Algorithm, and A* Search manually with configurable route metrics (`time`, `distance`, `cost`) and admissible Haversine heuristics ([core/graph/search.py](../core/graph/search.py)).
+3. Formulate single-slot and multi-slot emergency resource allocation mathematically as a mixed Unary/Binary/Global CSP paired with a normalized 6-term objective $J(A)$ ([core/csp/model.py](../core/csp/model.py), [core/csp/objective.py](../core/csp/objective.py)).
+4. Implement Node Consistency, Arc Consistency, and AC-3 propagation without collapsing $n$-ary global constraints into binary approximations ([core/csp/consistency.py](../core/csp/consistency.py)).
+5. Implement and compare 6 CSP search strategies and 3 heuristics (MRV, Degree, LCV) plus an `IndependentConstraintValidator` ([core/csp/solvers.py](../core/csp/solvers.py), [core/csp/heuristics.py](../core/csp/heuristics.py), [core/csp/validator.py](../core/csp/validator.py)).
+6. Build an integrated priority + hospital + allocation engine ([core/allocation/](../core/allocation/)) and a 9-event dynamic simulation engine ([core/simulation/engine.py](../core/simulation/engine.py)).
+7. Build a reproducible evaluation runner ([core/evaluation/](../core/evaluation/)) and a 10-page interactive Streamlit Command Center ([app.py](../app.py), [ui/](../ui/)).
 
 ---
 
@@ -101,11 +101,11 @@ Key architectural invariants:
 
 ## 7. Graph Representation
 
-`DhakaRoadGraph` ([core/graph/dhaka_graph.py](core/graph/dhaka_graph.py)) wraps a `networkx.DiGraph` strictly as an adjacency container, storing domain metadata on every node and edge:
-- **Vertices (`RoadNode`)**: 26 Dhaka reference landmarks/intersections (e.g., `N_MOHAKHALI`, `N_FARMGATE`, `N_SHAHBAGH`, `N_MOTIJHEEL`, `N_MIRPUR10`, `N_UTTARA`, `N_BANANI`, `N_GULSHAN2`, `N_DHANMONDI`) with validated WGS-84 coordinates `(lat, lon)` in Dhaka bounding limits `[23.65, 23.95] x [90.30, 90.55]` and node types (intersection, station, hospital hub). Optional OSMnx integration ([core/graph/osmnx_loader.py](core/graph/osmnx_loader.py)) caches real road graphs offline when explicitly requested.
-- **Directed Edges (`RoadEdge`)**: 72 directed links (two-way arterials expanded into opposite directed edges; selected one-way links stored singly) carrying:
+`DhakaRoadGraph` ([core/graph/dhaka_graph.py](../core/graph/dhaka_graph.py)) wraps a `networkx.DiGraph` strictly as an adjacency container, storing domain metadata on every node and edge (`data_source = "SYNTHETIC_MODEL"` for the built-in Dhaka reference network, including `6` emergency stations and `8` hospitals):
+- **Vertices (`RoadNode`)**: `28` Dhaka reference landmarks/intersections (e.g., `N_MOHAKHALI`, `N_FARMGATE`, `N_SHAHBAGH`, `N_MOTIJHEEL`, `N_MIRPUR10`, `N_UTTARA`, `N_BANANI`, `N_GULSHAN2`, `N_DHANMONDI`) with validated WGS-84 coordinates `(lat, lon)` in Dhaka bounding limits `[23.65, 23.95] x [90.30, 90.55]` and node types (intersection, station, hospital hub). Optional OSMnx integration ([core/graph/osmnx_loader.py](../core/graph/osmnx_loader.py)) caches real road graphs offline when explicitly requested.
+- **Directed Edges (`RoadEdge`)**: `83` directed links (`41` bidirectional arterials/highways/collectors/locals expanded into `82` directed links + `1` one-way link) carrying:
   - `length_km` (positive geodesic/network distance),
-  - `base_speed_kmh` and `congestion_factor` ($\ge 1.0$, configured per road class in [config/weights.py](config/weights.py): `highway` 50 km/h / 1.35, `arterial` 35 km/h / 1.60, `collector` 25 km/h / 1.75, `local` 18 km/h / 1.50),
+  - `base_speed_kmh` and `congestion_factor` ($\ge 1.0$, configured per road class in [config/weights.py](../config/weights.py): `highway` 50 km/h / 1.35, `arterial` 35 km/h / 1.60, `collector` 25 km/h / 1.75, `local` 18 km/h / 1.50),
   - `is_blocked` flag, `is_one_way`, and `allowed_vehicle_types` (restricting corridors where heavy fire brigades or rescue trucks cannot enter narrow local lanes).
 - **Dynamic Edge Weights**: For accessible edge $(u, v)$:
   - `distance`: $\text{length\_km}(u,v)$
@@ -116,7 +116,7 @@ Key architectural invariants:
 
 ## 8. Mathematical CSP Formulation
 
-Each allocation wave builds a formal CSP instance $\mathcal{P} = \langle X, D, C_{\text{unary}}, C_{\text{binary}}, C_{\text{global}}, J \rangle$ via `CSPFormulationBuilder` ([core/csp/builder.py](core/csp/builder.py)).
+Each allocation wave builds a formal CSP instance $\mathcal{P} = \langle X, D, C_{\text{unary}}, C_{\text{binary}}, C_{\text{global}}, J \rangle$ via `CSPFormulationBuilder` ([core/csp/builder.py](../core/csp/builder.py)).
 
 For every emergency $e \in E_{\text{wave}}$ requiring $k_e = \text{required\_vehicle\_count}(e) \ge 1$ units:
 - **Multi-slot Vehicle Variables**: $X^{\text{veh}}_{e, s}$ for slot $s \in \{0, \dots, k_e - 1\}$ assigned to vehicle ID $v \in V_{\text{fleet}}$.
@@ -129,9 +129,9 @@ This explicitly supports emergencies requiring multiple vehicles and rescue team
 
 ## 9. Variables and Domains
 
-`CSPVariable` ([core/csp/model.py](core/csp/model.py)) stores `var_id`, `emergency_id`, `kind` (`VEHICLE`, `TEAM`, `HOSPITAL`), `slot_index`, current mutable `domain: list[str]`, and immutable `initial_domain: tuple[str, ...]`.
+`CSPVariable` ([core/csp/model.py](../core/csp/model.py)) stores `var_id`, `emergency_id`, `kind` (`VEHICLE`, `TEAM`, `HOSPITAL`), `slot_index`, current mutable `domain: list[str]`, and immutable `initial_domain: tuple[str, ...]`.
 - Initial vehicle domains list all `AVAILABLE` (and operational) vehicles; initial team domains list all `AVAILABLE` teams; initial hospital domains list operational hospitals.
-- Route travel feasibility and time matrices are precomputed/cached through `GraphTravelOracle` ([core/graph/search.py](core/graph/search.py)) using the configured manual Graph Search algorithm (`astar` by default), mapping $(u_{\text{start}}, u_{\text{goal}}, \text{vehicle\_type}) \mapsto (\text{found}, \text{time}, \text{dist}, \text{path})$.
+- Route travel feasibility and time matrices are precomputed/cached through `GraphTravelOracle` ([core/graph/search.py](../core/graph/search.py)) using the configured manual Graph Search algorithm (`astar` by default), mapping $(u_{\text{start}}, u_{\text{goal}}, \text{vehicle\_type}) \mapsto (\text{found}, \text{time}, \text{dist}, \text{path})$.
 
 ---
 
@@ -150,10 +150,10 @@ This explicitly supports emergencies requiring multiple vehicles and rescue team
 3. **Global Constraints ($C_{\text{global}}$, $n$-ary)**:
    - *Hospital Regular Bed Conservation*: $\sum_{e: X^{\text{hosp}}_e = h} b_e \le h.\text{available\_beds}\quad \forall h \in H$.
    - *Hospital ICU Bed Conservation*: $\sum_{e: X^{\text{hosp}}_e = h \wedge e.\text{requires\_icu}} b_e \le h.\text{available\_icu\_beds}\quad \forall h \in H$.
-   - *Distinctness & Multi-slot Integrity Verification*: Audited independently in [core/csp/validator.py](core/csp/validator.py).
+   - *Distinctness & Multi-slot Integrity Verification*: Audited independently in [core/csp/validator.py](../core/csp/validator.py).
 
 ### Soft Objectives $J(A)$ (Normalized Multi-Objective Penalty $\in [0, 1]$)
-Implemented in `ObjectiveEvaluator` ([core/csp/objective.py](core/csp/objective.py)) using `SoftObjectiveWeights` ([config/weights.py](config/weights.py)):
+Implemented in `ObjectiveEvaluator` ([core/csp/objective.py](../core/csp/objective.py)) using `SoftObjectiveWeights` ([config/weights.py](../config/weights.py)):
 
 $$J(A) = \frac{w_{\text{resp}}\bar{T}_{\text{resp}} + w_{\text{cost}}\bar{C}_{\text{op}} + w_{\text{dist}}\bar{D}_{\text{trav}} + w_{\text{crit}}\bar{P}_{\text{crit}} + w_{\text{bal}}I_{\text{hosp}} + w_{\text{slack}}\bar{S}_{\text{slack}}}{\sum w}$$
 
@@ -169,7 +169,7 @@ Default configured weights (`config/weights.py`):
 
 ## 11. Node Consistency
 
-`enforce_node_consistency()` ([core/csp/consistency.py](core/csp/consistency.py)) iterates through each variable $X_i$ and filters every candidate $v \in D_i$ against all `UnaryConstraint` objects bound to $X_i$. Invalid values are removed from a working domain snapshot (`domains_after`), returning an immutable `ConsistencyResult` detailing `domains_before`, `domains_after`, `pruned_values`, `total_pruned`, `empty_domain_var`, and optional `trace`.
+`enforce_node_consistency()` ([core/csp/consistency.py](../core/csp/consistency.py)) iterates through each variable $X_i$ and filters every candidate $v \in D_i$ against all `UnaryConstraint` objects bound to $X_i$. Invalid values are removed from a working domain snapshot (`domains_after`), returning an immutable `ConsistencyResult` detailing `domains_before`, `domains_after`, `pruned_values`, `total_pruned`, `empty_domain_var`, and optional `trace`.
 
 ---
 
@@ -177,13 +177,13 @@ Default configured weights (`config/weights.py`):
 
 - **Pairwise Arc Revision (`revise` & `enforce_arc_consistency`)**: Ensures every value $x \in D(X_i)$ has at least one compatible support $y \in D(X_j)$ satisfying every `BinaryConstraint` between $X_i$ and $X_j$ (not merely $x \ne y$ duplicate removal, because hospital-to-vehicle deadline constraints and symmetry breaking are heterogeneous predicates).
 - **Queue-Based AC-3 (`enforce_ac3`)**: Initializes a `collections.deque` containing all directed arcs $(X_i, X_j)$ for binary constraints; whenever `revise(Xi, Xj)` removes values from $D(X_i)$, checks for an empty domain (returning `is_consistent=False` immediately with `empty_domain_var=Xi`) and re-enqueues neighboring arcs $(X_k, X_i)$ for all binary neighbors $X_k \ne X_j$.
-- **Important Global-Constraint Boundary**: As documented at the top of [core/csp/consistency.py](core/csp/consistency.py), AC-3 operates strictly on arity-1/arity-2 constraints; $n$-ary hospital bed/ICU conservation (`GlobalConstraint`) cannot be faithfully represented as binary edges and is therefore checked incrementally during search and verified in `IndependentConstraintValidator`.
+- **Important Global-Constraint Boundary**: As documented at the top of [core/csp/consistency.py](../core/csp/consistency.py), AC-3 operates strictly on arity-1/arity-2 constraints; $n$-ary hospital bed/ICU conservation (`GlobalConstraint`) cannot be faithfully represented as binary edges and is therefore checked incrementally during search and verified in `IndependentConstraintValidator`.
 
 ---
 
 ## 13. Backtracking
 
-`solve_backtracking()` ([core/csp/solvers.py](core/csp/solvers.py)) performs recursive depth-first assignment:
+`solve_backtracking()` ([core/csp/solvers.py](../core/csp/solvers.py)) performs recursive depth-first assignment:
 - **Propagation Modes**: Supports `"none"`, `"forward_checking"` (prunes neighboring unassigned domains upon each trial assignment and checks incremental global constraints), and `"ac3"` (MAC — Maintaining Arc Consistency after assignment).
 - **Domain Restoration**: Saves snapshot copies cleanly before recursive calls and restores them on failure.
 - **Counters & Termination**: Tracks `explored_nodes`, `constraint_checks`, `backtracks`, `peak_memory_kb` (via `tracemalloc`), `max_search_steps`, and `timeout_seconds`, returning the first hard-valid solution along with `ObjectiveEvaluator` diagnostics.
@@ -192,7 +192,7 @@ Default configured weights (`config/weights.py`):
 
 ## 14. Conflict-Directed Backjumping
 
-`solve_backjumping()` ([core/csp/solvers.py](core/csp/solvers.py)) implements genuine Gaschnig/Prosser-style **Conflict-Directed Backjumping (CBJ)**:
+`solve_backjumping()` ([core/csp/solvers.py](../core/csp/solvers.py)) implements genuine Gaschnig/Prosser-style **Conflict-Directed Backjumping (CBJ)**:
 - Each variable $X_k$ maintains a `conflict_set[k]` recording the assignment depths (ancestor variables) responsible for ruling out domain values during unary/binary/global checks.
 - On a dead end at level $d$ (no consistent value in $D(X_d)$), CBJ computes `culprit = max(conflict_set[d])`.
 - If `culprit < d - 1`, instead of retreating chronologically to $d - 1$, it increments `backjumps += 1`, jumps directly back to `culprit` (unassigning intermediate variables cleanly), and **merges** conflict sets: $\text{conflict\_set}[\text{culprit}] \leftarrow \text{conflict\_set}[\text{culprit}] \cup (\text{conflict\_set}[d] \setminus \{\text{culprit}\})$.
@@ -202,7 +202,7 @@ Default configured weights (`config/weights.py`):
 
 ## 15. Local Search
 
-`solve_min_conflicts()` ([core/csp/solvers.py](core/csp/solvers.py)) implements **Min-Conflicts Local Search**:
+`solve_min_conflicts()` ([core/csp/solvers.py](../core/csp/solvers.py)) implements **Min-Conflicts Local Search**:
 - Generates a seeded initial complete assignment across variables (preferring least-conflicting initial values).
 - Iteratively scans violated constraints (binary + global hospital capacity/distinctness), selects a conflicting variable at random using a seeded `random.Random` instance, and selects the domain value minimizing total remaining hard conflicts (ties broken deterministically or via seeded choice; occasional random restarts controlled by `local_search_restart_prob`).
 - Incomplete by nature: excels when many valid solutions exist (low latency and minimal memory), but cannot prove unsatisfiability on over-constrained instances.
@@ -211,7 +211,7 @@ Default configured weights (`config/weights.py`):
 
 ## 16. CSP Heuristics (MRV, Degree, LCV)
 
-Implemented in [core/csp/heuristics.py](core/csp/heuristics.py):
+Implemented in [core/csp/heuristics.py](../core/csp/heuristics.py):
 1. **MRV (Minimum Remaining Values)**: Chooses the unassigned variable with fewest remaining legal domain values (`len(domains[var_id])`), failing early to prune futile subtrees.
 2. **Degree Heuristic**: Breaks MRV ties by counting the highest number of binary constraints to *other unassigned variables*.
 3. **LCV (Least Constraining Value)**: Sorts candidate values for the chosen variable in ascending order of how many compatible values they eliminate across neighboring unassigned variables' domains. (Note: computing LCV checks incurs $O(d \cdot \text{deg} \cdot d)$ extra constraint evaluations per node, which creates a runtime vs. branching-factor trade-off studied in Section 25.)
@@ -220,7 +220,7 @@ Implemented in [core/csp/heuristics.py](core/csp/heuristics.py):
 
 ## 17. Graph Search Algorithms (BFS, UCS, Dijkstra, A*)
 
-Implemented completely from scratch in [core/graph/search.py](core/graph/search.py):
+Implemented completely from scratch in [core/graph/search.py](../core/graph/search.py):
 - **BFS**: Uses `collections.deque`, expands by FIFO hop order, maintains `visited` and `parent` maps, optimal only for unweighted hop count.
 - **UCS**: Uses `heapq` priority queue ordered by accumulated path cost $g(n)$, stops on popping `goal_node` (optimal under non-negative weights).
 - **Dijkstra**: Independent priority-queue implementation maintaining `best_cost` map, discarding stale `(cost, node)` heap entries when `cost > best_cost[node]`.
@@ -232,7 +232,7 @@ Implemented completely from scratch in [core/graph/search.py](core/graph/search.
 
 ## 18. Emergency Priority Modeling
 
-`EmergencyPriorityEngine` ([core/allocation/priority.py](core/allocation/priority.py)) computes a bounded urgency score $P(e) \in [0, 1]$ from four normalized terms ([config/weights.py](config/weights.py)):
+`EmergencyPriorityEngine` ([core/allocation/priority.py](../core/allocation/priority.py)) computes a bounded urgency score $P(e) \in [0, 1]$ from four normalized terms ([config/weights.py](../config/weights.py)):
 
 $$P(e) = \frac{w_s S_{\text{norm}} + w_c C_{\text{norm}} + w_u U_{\text{norm}} + w_t T_{\text{norm}}}{w_s + w_c + w_u + w_t}$$
 
@@ -245,7 +245,7 @@ $$P(e) = \frac{w_s S_{\text{norm}} + w_c C_{\text{norm}} + w_u U_{\text{norm}} +
 
 ## 19. Resource Allocation Workflow
 
-`ResourceAllocationEngine` ([core/allocation/allocator.py](core/allocation/allocator.py)) runs a documented 11-step workflow:
+`ResourceAllocationEngine` ([core/allocation/allocator.py](../core/allocation/allocator.py)) runs a documented 11-step workflow:
 1. Score and sort emergencies descending by priority (`EmergencyPriorityEngine`).
 2. Rank candidate hospitals per hospital-requiring emergency (`HospitalAllocationEngine`).
 3. Pre-warm / query shortest accessible routes via `GraphTravelOracle` (manual BFS/UCS/Dijkstra/A*).
@@ -262,7 +262,7 @@ $$P(e) = \frac{w_s S_{\text{norm}} + w_c C_{\text{norm}} + w_u U_{\text{norm}} +
 
 ## 20. Hospital Selection Model
 
-`HospitalAllocationEngine` ([core/allocation/hospital.py](core/allocation/hospital.py)) evaluates each hospital on:
+`HospitalAllocationEngine` ([core/allocation/hospital.py](../core/allocation/hospital.py)) evaluates each hospital on:
 - **Hard Eligibility Gates**: `is_operational`, `supported_capabilities` match, `available_beds >= max(1, affected_people)`, `available_icu_beds >= beds_needed` when `requires_icu`, and accessible graph route.
 - **Suitability Scoring**: Combines route travel time, route distance, and post-admission occupancy ratio (`occupancy_ratio_after`) so nearby capable hospitals are preferred while avoiding saturating a single facility.
 
@@ -270,7 +270,7 @@ $$P(e) = \frac{w_s S_{\text{norm}} + w_c C_{\text{norm}} + w_u U_{\text{norm}} +
 
 ## 21. Dynamic Simulation Engine
 
-`SimulationEngine` ([core/simulation/engine.py](core/simulation/engine.py)) executes a discrete-event chronological loop over `[0, horizon_minutes]`:
+`SimulationEngine` ([core/simulation/engine.py](../core/simulation/engine.py)) executes a discrete-event chronological loop over `[0, horizon_minutes]`:
 - **Handled Event Types**: `NEW_EMERGENCY`, `ROAD_BLOCKED`, `ROAD_REOPENED`, `VEHICLE_BREAKDOWN`, `VEHICLE_AVAILABLE`, `TEAM_UNAVAILABLE`, `HOSPITAL_CAPACITY_CHANGED`, `EMERGENCY_CANCELLED`, `EMERGENCY_COMPLETED` (plus internal transition milestones).
 - **Controls**: `start()`, `pause()`, `resume()`, `step()`, `reset()`, `run_to_end()`, and adjustable simulation speed.
 - **Consistency Guarantees**: Busy resources (`EN_ROUTE`, `AT_SCENE`, `TRANSPORTING`) are never double-assigned; road blockages immediately inspect all active allocations, rerouting along detours if still within deadline, or cleanly releasing the emergency back to `PENDING` (freeing vehicle/team/hospital slots for reallocation) when no valid route remains; vehicle breakdowns release impacted incidents cleanly and trigger reallocation over pending queues once vehicles recover or complete earlier incidents.
@@ -279,22 +279,22 @@ $$P(e) = \frac{w_s S_{\text{norm}} + w_c C_{\text{norm}} + w_u U_{\text{norm}} +
 
 ## 22. Streamlit Command Center Architecture
 
-The web frontend ([app.py](app.py), [ui/](ui/)) uses CSS-styled cards, dual Light/Dark themes (`ui/styles/light.css`, `dark.css`), centralized reactive session management (`ui/state.py`), Folium geographic overlays (`ui/components/maps.py`), Plotly analytical figures (`ui/components/charts.py`), and 10 specialized operational pages ([ui/navigation.py](ui/navigation.py)). Zero business logic lives inside UI files; every dashboard action calls `core/` directly.
+The web frontend ([app.py](../app.py), [ui/](../ui/)) uses CSS-styled cards, dual Light/Dark themes (`ui/styles/light.css`, `dark.css`), centralized reactive session management (`ui/state.py`), Folium geographic overlays (`ui/components/maps.py`), Plotly analytical figures (`ui/components/charts.py`), and 10 specialized operational pages ([ui/navigation.py](../ui/navigation.py)). Zero business logic lives inside UI files; every dashboard action calls `core/` directly.
 
 ---
 
 ## 23. Dataset Design
 
-Built in [core/data/](core/data/) using [dhaka_reference.py](core/data/dhaka_reference.py) and `ScenarioGenerator` ([generator.py](core/data/generator.py)):
-- **Road Graph**: 26 named Dhaka hubs connected by 72 directed links across 4 road classes (`highway`, `arterial`, `collector`, `local`).
-- **Pre-generated Scenarios**: Persisted under [data/scenarios/](data/scenarios/) (`dhaka_sample_100`, `dhaka_sample_150.json`, `dhaka_sample_250.json`).
-- **Validation**: `DatasetValidator` ([core/data/validator.py](core/data/validator.py)) rejects duplicate IDs, non-positive speeds, invalid coordinates, missing node references, or inconsistent capacities.
+Built in [core/data/](../core/data/) using [dhaka_reference.py](../core/data/dhaka_reference.py) and `ScenarioGenerator` ([generator.py](../core/data/generator.py)):
+- **Road Graph**: `28` named Dhaka hubs connected by `83` directed links (`6` emergency stations, `8` hospitals; `data_source = "SYNTHETIC_MODEL"`) across 4 road classes (`highway`, `arterial`, `collector`, `local`).
+- **Pre-generated Scenarios**: Persisted under [data/scenarios/](../data/scenarios/) (`dhaka_sample_100`, `dhaka_sample_150.json`, `dhaka_sample_250.json`).
+- **Validation**: `DatasetValidator` ([core/data/validator.py](../core/data/validator.py)) rejects duplicate IDs, non-positive speeds, invalid coordinates, missing node references, or inconsistent capacities.
 
 ---
 
 ## 24. Experimental Evaluation Setup
 
-Executed reproducibly via [scripts/run_academic_experiments.py](scripts/run_academic_experiments.py) backed by `ReproducibleExperimentRunner` ([core/evaluation/runner.py](core/evaluation/runner.py)):
+Executed reproducibly via [scripts/run_academic_experiments.py](../scripts/run_academic_experiments.py) backed by `ReproducibleExperimentRunner` ([core/evaluation/runner.py](../core/evaluation/runner.py)):
 - **Environment**: Python `3.11.9`, Windows 10, 4 CPUs, `base_seed = 42`, `3` stochastic trials for Min-Conflicts and `1` deterministic trial per deterministic solver per scenario.
 - **Matrix A (Scaling & Road Blockage)**: `request_counts = [100, 150, 250]` × `road_blockage_pcts = [0%, 10%, 20%, 30%]`, `100%` availability, `mixed` severity (`12` system scenarios, `csp_wave_size = 6`, `6` route queries per scenario).
 - **Matrix B (Resource Scarcity & Severity)**: `request_count = 100` × `road_blockage_pcts = [0%, 10%]` × `resource_availability_pcts = [100%, 75%, 50%]` × `severity_presets = [low, medium, high, mixed]` (`24` system scenarios).
@@ -303,21 +303,21 @@ Executed reproducibly via [scripts/run_academic_experiments.py](scripts/run_acad
 
 ## 25. Experimental Results and Comparative Analysis
 
-*(All figures below are quoted directly from saved runs under [docs/experiment_results/](docs/experiment_results/).)*
+*(All figures below are quoted directly from saved runs under [docs/experiment_results/](experiment_results/).)*
 
 - **CSP Comparison (Matrix A — 12 Scenarios)**: On 6-emergency CSP waves, 4 of 12 scenarios had $0\%$ wave feasibility due to severe 30% blockages or local shortages across all solvers (`66.67%` success rate for all 6 solvers). Among runs, **Backtracking + MRV** (`20.3034 ms` mean runtime) and **Backtracking + MRV + Degree** (`20.6323 ms`) reduced Basic Backtracking runtime (`48.2656 ms`) by **> 2.3x**. Conversely, **Backtracking + MRV + Degree + LCV** jumped to `102.6234 ms` because computing binary constraint-elimination counts across unassigned neighbors at every node cost more CPU time than the search savings on shallow trees. **Min-Conflicts** was fastest (`16.9820 ms`, lowest memory `24.8248 KB`) with slightly higher mean objective penalty (`0.2410` vs `0.2352`).
 - **CSP Comparison (Matrix B — 24 Scenarios)**: All 6 solvers achieved `100.0%` success on the 6-emergency wave (`0` backtracks, `0` backjumps after domain pre-filtering): MRV averaged `24.4043 ms` vs Basic `68.8935 ms` and LCV `136.0283 ms`, while Min-Conflicts averaged `18.6365 ms` (objective `0.2438` vs `0.1977`).
 - **Graph Search Comparison**: Across 72 route queries in Matrix A (`91.67%` path availability due to severe blockage scenarios) and 144 queries in Matrix B (`100.0%` availability):
   - **UCS, Dijkstra, and A\*** achieved **identical minimum travel time** (`26.1282 min` in Matrix A, `24.6398 min` in Matrix B), outperforming unweighted **BFS** (`27.5956 min` / `26.0866 min`).
-  - **A\*** cut expanded nodes by **~32% in Matrix A** (`9.0` vs `13.28` for UCS/Dijkstra, and `13.39` for BFS) and **~38.6% in Matrix B** (`9.24` vs `15.05`), though its per-node pure-Python Haversine trigonometric evaluation made wall-clock mean (`0.7565 ms` / `0.6972 ms`) higher than UCS (`0.1799 ms` / `0.2303 ms`) on the 26-node network.
-- **System KPI Scaling**: As requests rose `100 -> 150 -> 250` with a fixed 30-vehicle fleet (10/5/15) over a 120-minute horizon, `0%`-blockage coverage dropped `77.0% -> 56.0% -> 35.2%` while deadline violations rose `15.0% -> 28.67% -> 36.0%`. Adding `30%` blockage dropped 100-request coverage from `77.0%` to `61.0%` and 250-request coverage from `35.2%` to `19.2%`, with `100.0%` hard-constraint validity across every scenario (`36 / 36` total). Full tables appear in [docs/EXPERIMENTAL_RESULTS.md](docs/EXPERIMENTAL_RESULTS.md).
+  - **A\*** cut expanded nodes by **~32% in Matrix A** (`9.0` vs `13.28` for UCS/Dijkstra, and `13.39` for BFS) and **~38.6% in Matrix B** (`9.24` vs `15.05`), though its per-node pure-Python Haversine trigonometric evaluation made wall-clock mean (`0.7565 ms` / `0.6972 ms`) higher than UCS (`0.1799 ms` / `0.2303 ms`) on the 28-node network.
+- **System KPI Scaling**: As requests rose `100 -> 150 -> 250` with a fixed 30-vehicle fleet (10/5/15) over a 120-minute horizon, `0%`-blockage coverage dropped `77.0% -> 56.0% -> 35.2%` while deadline violations rose `15.0% -> 28.67% -> 36.0%`. Adding `30%` blockage dropped 100-request coverage from `77.0%` to `61.0%` and 250-request coverage from `35.2%` to `19.2%`, with `100.0%` hard-constraint validity across every scenario (`36 / 36` total). Full tables appear in [EXPERIMENTAL_RESULTS.md](EXPERIMENTAL_RESULTS.md).
 
 ---
 
 ## 26. Key Findings
 
 1. **MRV Consistently Accelerates Constructive Search (~2.3–2.8x faster than Basic BT)** without weakening completeness or hard-constraint soundness.
-2. **Heuristic Overhead Matters on Small Graphs/Waves**: LCV and Haversine A* dramatically prune node counts (`~32–39%` fewer nodes in A*), yet on compact domains/26-node networks their per-node Python computation exceeds raw expansion savings — underscoring the importance of reporting both *expanded nodes* and *wall-clock latency*.
+2. **Heuristic Overhead Matters on Small Graphs/Waves**: LCV and Haversine A* dramatically prune node counts (`~32–39%` fewer nodes in A*), yet on compact domains/28-node networks their per-node Python computation exceeds raw expansion savings — underscoring the importance of reporting both *expanded nodes* and *wall-clock latency*.
 3. **Fleet Sizing Dictates Urban Coverage Ceiling**: With `30` total vehicles (`10/5/15`) and realistic 35–40 min round-trip mission durations over 120 minutes, coverage saturates around `~77%` at 100 requests and drops smoothly under `75%`/`50%` availability (`~57–59%` and `~42–43%`).
 4. **Dynamic Rerouting Recovers Detours Safely**: Live road blockages force immediate route recomputation or graceful emergency re-queuing without double-booking or violating hard constraints (`validate_simulation_history().is_valid == True`).
 
@@ -331,7 +331,7 @@ The software architecture, strict hard-constraint audit trail, and event-driven 
 
 ## 28. Limitations
 
-1. Synthetic 26-node / 72-edge graph abstracts micro-level alleys and turn restrictions unless paired with an OSMnx road extract.
+1. Synthetic 28-node / 83-directed-edge graph (`6` emergency stations, `8` hospitals; `SYNTHETIC_MODEL`) abstracts micro-level alleys and turn restrictions unless paired with an OSMnx road extract.
 2. Constructive CSP solvers stop at first hard-valid plan (`guarantees_optimality = False`), optimizing $J(A)$ opportunistically through variable/value ordering and subset fallback rather than exhaustive Branch-and-Bound.
 3. Static travel-time edge weights do not drift autonomously over time of day unless updated via simulation events.
 4. Min-Conflicts local search is incomplete and cannot certify unsatisfiability when resources are exhausted.

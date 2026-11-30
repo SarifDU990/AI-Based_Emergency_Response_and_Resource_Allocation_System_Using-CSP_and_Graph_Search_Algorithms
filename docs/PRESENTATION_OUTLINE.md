@@ -16,7 +16,7 @@
 - Why naive greedy assignment fails: causes double-booking risk, capability mismatch, blocked-corridor deadlocks, and hospital saturation.
 
 ## 3. Dhaka Emergency Context
-- Directed urban corridors across 26 Dhaka reference landmarks (Mohakhali, Farmgate, Shahbagh, Motijheel, Mirpur-10, Uttara, Banani, Gulshan, Dhanmondi) with 72 directed edges.
+- Directed urban corridors across `28` Dhaka reference landmarks (`28` nodes, `83` directed edges; `6` emergency stations, `8` hospitals; `data_source = "SYNTHETIC_MODEL"` covering Mohakhali, Farmgate, Shahbagh, Motijheel, Mirpur-10, Uttara, Banani, Gulshan, Dhanmondi).
 - Realistic structural challenges modeled: asymmetric one-way roads, congestion factors (`1.35x` highway to `1.75x` collector), heavy-vehicle lane restrictions, and live corridor blockages.
 - *Explicit Academic Disclosure*: Counts (`100/150/250` requests, `10/5/15` vehicles, `120 min` horizon) are configurable synthetic assumptions, not real Dhaka statistics.
 
@@ -71,8 +71,8 @@
 
 ## 14. Limitations
 - Constructive solvers return first hard-valid plan rather than global Branch-and-Bound optimum over $J(A)$.
-- 26-node synthetic network abstracts fine-grained alleys (though optional cached OSMnx mode is provided).
-- Per-node Haversine math in Python exceeds heap pop savings on tiny 26-node graphs.
+- 28-node / 83-edge synthetic network (`6` stations, `8` hospitals; `SYNTHETIC_MODEL`) abstracts fine-grained alleys (though optional cached OSMnx mode is provided).
+- Per-node Haversine math in Python exceeds heap pop savings on tiny 28-node graphs.
 
 ## 15. Future Work
 - Anytime Branch-and-Bound / Large Neighborhood Search polishing $J(A)$ after initial feasible assignment.

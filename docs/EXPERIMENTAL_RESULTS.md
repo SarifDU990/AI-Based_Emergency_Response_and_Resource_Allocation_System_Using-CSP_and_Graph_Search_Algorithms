@@ -50,7 +50,7 @@ Fixed parameters: `resource_availability_pct = 100.0%`, `severity_preset = mixed
 **Interpretation (Matrix A Graph)**:
 - `91.67%` query availability reflects disconnected routes when 20%–30% of Dhaka corridors are simultaneously blocked.
 - `UCS`, `DIJKSTRA`, and `ASTAR` match identically on optimal travel time (`26.1282 min` mean), improving by `1.47 min` (`~5.3%`) over unweighted `BFS` (`27.5956 min`).
-- `ASTAR` reduces node expansions by **32.2%** (`9.0000` vs `13.2778` for UCS/Dijkstra), confirming heuristic pruning effectiveness, although evaluating pure-Python `haversine_km()` on every edge increases wall-clock time relative to simple heap pops on a 26-node network.
+- `ASTAR` reduces node expansions by **32.2%** (`9.0000` vs `13.2778` for UCS/Dijkstra), confirming heuristic pruning effectiveness, although evaluating pure-Python `haversine_km()` on every edge increases wall-clock time relative to simple heap pops on a 28-node, 83-directed-edge network (`6` emergency stations, `8` hospitals; `data_source = "SYNTHETIC_MODEL"`).
 
 ### 2.3 System-Level Simulation KPIs (Matrix A)
 

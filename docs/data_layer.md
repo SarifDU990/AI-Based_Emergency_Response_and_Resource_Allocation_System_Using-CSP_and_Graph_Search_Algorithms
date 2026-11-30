@@ -2,7 +2,7 @@
 
 ## 1. Synthetic Data Disclaimer & Provenance
 All generated datasets (`data/scenarios/dhaka_sample_100/`, `dhaka_sample_100.json`, `dhaka_sample_150.json`, `dhaka_sample_250.json`) are **synthetic experimental datasets** (`data_source = "SYNTHETIC_MODEL"`).
-- Node coordinates represent approximate zone centroids within Dhaka City (`lat` in `[23.65, 23.95]`, `lon` in `[90.30, 90.55]`) for plausible spatial graph structure.
+- Road topology consists of `28` Dhaka reference nodes and `83` directed edges (`6` emergency stations, `8` hospitals), with node coordinates representing approximate zone centroids within Dhaka City (`lat` in `[23.65, 23.95]`, `lon` in `[90.30, 90.55]`) for plausible spatial graph structure.
 - Emergency counts (`100`, `150`, `250`), fleet counts (`10` Ambulances, `5` Fire Brigades, `15` Rescue Vehicles), `120`-minute deadlines, road speeds, congestion factors, and hospital bed/ICU counts are **configurable simulation parameters** and do **not** represent real Dhaka municipal emergency statistics.
 
 ## 2. Validated Data Models (`core/models/`)

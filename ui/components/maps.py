@@ -1,6 +1,9 @@
 """Interactive Folium command-center map builder supporting all entity and route layers."""
 
+from functools import lru_cache
+import json
 import math
+from pathlib import Path
 
 import folium
 
@@ -15,6 +18,53 @@ from core.models import (
     Vehicle,
     VehicleType,
 )
+
+
+_CORRIDOR_GEOM_PATH = Path(__file__).resolve().parents[2] / "core" / "data" / "dhaka_road_geometries.json"
+
+
+@lru_cache(maxsize=1)
+def _load_corridor_geometries() -> dict[str, tuple[tuple[float, float], ...]]:
+    """Load cached OpenStreetMap street polylines for built-in Dhaka corridors."""
+    if not _CORRIDOR_GEOM_PATH.exists():
+        return {}
+    raw = json.loads(_CORRIDOR_GEOM_PATH.read_text(encoding="utf-8"))
+    return {
+        key: tuple((float(pt[0]), float(pt[1])) for pt in pts)
+        for key, pts in raw.items()
+        if len(pts) >= 2
+    }
+
+
+def _edge_polyline_coords(graph: DhakaRoadGraph, u: str, v: str) -> list[list[float]]:
+    """Return real street polyline coordinates when endpoints match cached Dhaka geometry."""
+    u_n = graph.get_node(u)
+    v_n = graph.get_node(v)
+    geom = _load_corridor_geometries().get(f"{u}->{v}")
+    if geom is not None:
+        start_lat, start_lon = geom[0]
+        end_lat, end_lon = geom[-1]
+        if (
+            abs(u_n.lat - start_lat) < 0.002
+            and abs(u_n.lon - start_lon) < 0.002
+            and abs(v_n.lat - end_lat) < 0.002
+            and abs(v_n.lon - end_lon) < 0.002
+        ):
+            return [[lat, lon] for lat, lon in geom]
+    return [[u_n.lat, u_n.lon], [v_n.lat, v_n.lon]]
+
+
+def _path_polyline_coords(graph: DhakaRoadGraph, node_path: tuple[str, ...] | list[str]) -> list[list[float]]:
+    """Stitch sequential real street segments along a multi-hop node path."""
+    stitched: list[list[float]] = []
+    for i in range(len(node_path) - 1):
+        seg = _edge_polyline_coords(graph, node_path[i], node_path[i + 1])
+        if not stitched:
+            stitched.extend(seg)
+        else:
+            # Skip duplicate junction point where adjacent segments meet
+            stitched.extend(seg[1:] if seg[0] == stitched[-1] else seg)
+    return stitched
 
 
 def _spiral_offset(index_at_node: int) -> tuple[float, float]:
@@ -60,11 +110,9 @@ def create_command_center_map(
     if show_roads:
         fg_roads = folium.FeatureGroup(name="Road Network")
         for edge in graph.open_edges():
-            u_n = graph.get_node(edge.u)
-            v_n = graph.get_node(edge.v)
             color = "#eab308" if edge.road_status.value == "congested" else "#3b82f6"
             folium.PolyLine(
-                locations=[[u_n.lat, u_n.lon], [v_n.lat, v_n.lon]],
+                locations=_edge_polyline_coords(graph, edge.u, edge.v),
                 color=color,
                 weight=2.5,
                 opacity=0.65,
@@ -81,10 +129,8 @@ def create_command_center_map(
     if show_blocked:
         fg_blocked = folium.FeatureGroup(name="Blocked Roads")
         for edge in graph.blocked_edges():
-            u_n = graph.get_node(edge.u)
-            v_n = graph.get_node(edge.v)
             folium.PolyLine(
-                locations=[[u_n.lat, u_n.lon], [v_n.lat, v_n.lon]],
+                locations=_edge_polyline_coords(graph, edge.u, edge.v),
                 color="#ef4444",
                 weight=4.5,
                 dash_array="6, 6",
@@ -206,7 +252,7 @@ def create_command_center_map(
         fg_routes = folium.FeatureGroup(name="Selected Routes")
         for rec in allocations:
             if len(rec.to_scene_path) >= 2:
-                coords = [[graph.get_node(n).lat, graph.get_node(n).lon] for n in rec.to_scene_path]
+                coords = _path_polyline_coords(graph, rec.to_scene_path)
                 folium.PolyLine(
                     locations=coords,
                     color="#10b981",
@@ -215,7 +261,7 @@ def create_command_center_map(
                     tooltip=f"Dispatch {rec.vehicle_id} → {rec.emergency_id} ({rec.arrival_time_min:.1f}m)",
                 ).add_to(fg_routes)
             if len(rec.to_hospital_path) >= 2:
-                h_coords = [[graph.get_node(n).lat, graph.get_node(n).lon] for n in rec.to_hospital_path]
+                h_coords = _path_polyline_coords(graph, rec.to_hospital_path)
                 folium.PolyLine(
                     locations=h_coords,
                     color="#f97316",
@@ -233,7 +279,7 @@ def create_command_center_map(
         }
         for idx, route in enumerate(highlighted_routes):
             if route.found and len(route.path) >= 2:
-                coords = [[graph.get_node(n).lat, graph.get_node(n).lon] for n in route.path]
+                coords = _path_polyline_coords(graph, route.path)
                 color = alg_colors.get(route.algorithm.lower(), "#3b82f6")
                 folium.PolyLine(
                     locations=coords,
